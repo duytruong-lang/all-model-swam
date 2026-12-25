@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pal-orchestra",
+  "displayName": "PAL Orchestra",
+  "version": "1.0.0",
+  "description": "Lean subscription-only multi-model orchestration (Gemini + Codex CLI + Claude CLI) via PAL MCP clink, with native Picker-First slash commands (/pal, /gpt, /claude, /orchestra, /orchestra-config).",
+  "suggestedPrompts": [
+    "/pal",
+    "/gpt review diff hiện tại",
+    "/orchestra debate chọn kiến trúc tối ưu cho tác vụ này"
+  ],
+  "keywords": [
+    "mcp",
+    "pal",
+    "clink",
+    "orchestra",
+    "codex",
+    "claude",
+    "multi-model",
+    "picker"
+  ]
+}

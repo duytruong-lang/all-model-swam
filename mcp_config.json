@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "pal": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/BeehiveInnovations/pal-mcp-server.git",
+        "--with",
+        "mcp<2",
+        "pal-mcp-server"
+      ],
+      "env": {
+        "PATH": "$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",
+        "DEFAULT_MODEL": "auto",
+        "CUSTOM_API_URL": "http://127.0.0.1:11434/v1",
+        "CUSTOM_MODEL_NAME": "none-clink-only",
+        "DISABLED_TOOLS": "chat,thinkdeep,planner,consensus,codereview,precommit,debug,secaudit,docgen,analyze,refactor,tracer,testgen,challenge,apilookup"
+      }
+    }
+  }
+}

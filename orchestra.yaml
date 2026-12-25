@@ -1,0 +1,57 @@
+orchestrator:
+  mode: hub-and-spoke         # hub-and-spoke | pipeline | debate | manual
+  lead: gemini:native         # Model cam phien Antigravity & tong hop cuoi cung
+  interactive_picker: true    # Luon bat Picker cho moi function khi thieu tham so
+  default_access: native      # Quyen doc/ghi file dong nhat voi Antigravity native
+
+defaults:
+  codex:
+    model: gpt-6.3-astra
+    effort: high
+    role: default
+  claude:
+    model: opus
+    effort: high
+    role: default
+
+task_routing:
+  architecture_plan:
+    primary: claude:opus:high
+    challenger: codex:gpt-6.3-astra:xhigh
+    executor: gemini:native
+  code_review:
+    primary: codex:gpt-6.3-astra:high
+    secondary: claude:sonnet:high
+  deep_debug:
+    primary: codex:gpt-6.3-astra:xhigh
+    secondary: claude:opus:high
+  quick_task:
+    primary: codex:gpt-6.2-sol:medium
+    secondary: claude:sonnet:low
+  heavy_repo_execution:
+    primary: gemini:native
+
+presets:
+  debate:
+    description: "3 model phan tich doc lap -> phan bien diem trai chieu -> Lead chot"
+    participants:
+      - gemini:native
+      - codex:gpt-6.3-astra:xhigh
+      - claude:opus:high
+    synthesizer: gemini:native
+  pipeline:
+    description: "Claude Opus lap Plan -> Gemini code -> Codex review diff"
+    steps:
+      - stage: plan
+        actor: claude:opus:high
+      - stage: implement
+        actor: gemini:native
+      - stage: review
+        actor: codex:gpt-6.3-astra:high
+  fast-check:
+    description: "Review cheo nhanh, tiet kiem quota subscription"
+    participants:
+      - gemini:native
+      - codex:gpt-6.2-sol:medium
+      - claude:sonnet:medium
+    synthesizer: gemini:native
